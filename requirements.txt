@@ -1,0 +1,15 @@
+# Install the CUDA PyTorch build described in README.md before these dependencies.
+jieba==0.42.1
+joblib==1.5.3
+matplotlib==3.11.0
+numpy==2.5.1
+pandas==3.0.3
+patsy==1.0.2
+scikit-learn==1.9.0
+scipy==1.18.0
+statsmodels==0.14.6
+threadpoolctl==3.6.0
+transformers==5.17.0
+huggingface-hub==1.32.0
+safetensors==0.8.0
+tokenizers==0.23.2

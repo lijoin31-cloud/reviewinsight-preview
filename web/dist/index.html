@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>ReviewInsight · 评论分析工作台</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳转到主要内容</a>
+    <div class="shell">
+      <aside class="sidebar">
+        <a class="brand" href="#overview">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span><strong>ReviewInsight</strong><small>中文评论分析</small></span>
+        </a>
+        <nav class="navigation" aria-label="主导航">
+          <a class="nav-link" href="#overview" data-nav="overview" aria-current="page"><span class="nav-icon icon-overview" aria-hidden="true"></span>数据总览</a>
+          <a class="nav-link" href="#sentiment" data-nav="sentiment"><span class="nav-icon icon-sentiment" aria-hidden="true"></span>情感分析</a>
+          <a class="nav-link" href="#attributes" data-nav="attributes"><span class="nav-icon icon-attributes" aria-hidden="true"></span>商品属性</a>
+          <a class="nav-link" href="#statistics" data-nav="statistics"><span class="nav-icon icon-statistics" aria-hidden="true"></span>统计分析</a>
+          <a class="nav-link" href="#recognition" data-nav="recognition"><span class="nav-icon icon-recognition" aria-hidden="true"></span>智能识别</a>
+        </nav>
+        <div class="sidebar-footer"><span class="connection-dot" aria-hidden="true"></span>本地工作台</div>
+      </aside>
+      <div class="workspace">
+        <header class="topbar">
+          <div class="breadcrumb"><span>评论分析工作台</span><span class="breadcrumb-separator" aria-hidden="true">/</span><strong id="current-page">数据总览</strong></div>
+          <span id="connection-state" class="connection-badge"><span class="connection-dot" aria-hidden="true"></span>正在连接</span>
+        </header>
+        <main id="main-content" class="main-content" tabindex="-1">
+          <div id="view-content"><p class="initial-state" role="status">正在打开评论分析工作台…</p></div>
+        </main>
+      </div>
+    </div>
+    <noscript><p class="noscript">请启用浏览器中的 JavaScript，以使用数据视图和本地评论识别。</p></noscript>
+  </body>
+</html>

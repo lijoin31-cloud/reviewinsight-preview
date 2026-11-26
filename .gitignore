@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+/data/
+/checkpoints/
+*.csv
+*.zip
+*.npz
+*.joblib
+*.safetensors
+*.bin
+/experiments/**/*.json
+/experiments/**/*.png
+/experiments/**/*.jsonl.gz
