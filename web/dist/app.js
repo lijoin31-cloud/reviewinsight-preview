@@ -8,7 +8,7 @@ const pages = {
   recognition: "智能识别",
 };
 const modelLabels = { tfidf: "TF-IDF + Logistic Regression", roberta: "中文 RoBERTa Base" };
-const distributionRule = "整评正负分数均达到 30%，且片段中同时有正面和负面时，正负各计 0.5。其余评论按整评预测类别计 1。";
+const distributionRule = "一条评论中有正面和负面片段各至少一个，且这两个片段的模型分数均达到 30% 时，正负各计 0.5。其余评论按整评预测类别计 1。";
 const numberFormat = new Intl.NumberFormat("zh-CN");
 const views = document.querySelector("#view-content");
 const main = document.querySelector("#main-content");
@@ -125,7 +125,7 @@ function overview(data) {
       ${kpi("已知商品类别", count(summary.known_category_count), `${count(summary.categorized_reviews)} 条评论归入已知类别`, "icon-attributes", "signal-teal")}
       ${kpi("带人工标签", count(summary.n_labeled), "用于评估模型预测", "icon-sentiment", "signal-amber")}
     </div><div class="grid-main">${card("商品类别情感分布", "类别从正文自动推断，无法推断时记为「未知」。条形显示各类别的正负面折算数。", sentimentBars)}
-    ${card("整评情感分布", "按当前批次的整评与片段情感折算", sentimentBalance(data.sentiment))}</div>
+    ${card("整评情感分布", "按片段分数与整评标签折算", sentimentBalance(data.sentiment))}</div>
     ${card("类别数据明细", "", categoryTable(categories, "按自动推断类别汇总的情感折算结果", true))}</div>`;
 }
 
@@ -152,7 +152,7 @@ function sentiment(data) {
     ])))}
     ${card("混淆矩阵", "与同批人工标签比较", confusionMatrix(metrics.confusion_matrix, model))}</div>` : card("模型评价", "", `<p class="slim-note">当前没有可用于评价的人工标签。上传带人工标签的 CSV 即可计算准确率、精确率、召回率和 F1。</p>`);
   return `${heading("情感分析", "查看本次评论的正负面折算分布。有人工标签时可核对整评预测表现。")}
-    <div class="flow"><div class="grid-even">${card("整评情感分布", `${model} · 按整评与片段情感折算`, sentimentBalance(data.sentiment))}
+    <div class="flow"><div class="grid-even">${card("整评情感分布", `${model} · 按片段分数与整评标签折算`, sentimentBalance(data.sentiment))}
     ${card("按商品类别比较", "各份额以相应类别的评论数为分母。", categoryTable(data.overview.categories, "各自动推断类别的情感折算结果", true))}</div>
     ${evaluation}</div>`;
 }

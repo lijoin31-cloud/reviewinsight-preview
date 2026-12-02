@@ -11,16 +11,19 @@ else:
 
 
 FRAGMENT_LABELS = {"正面": "positive", "负面": "negative", "不确定": "uncertain"}
-DISTRIBUTION_MIN_SCORE = 0.30
+DISTRIBUTION_MIN_FRAGMENT_SCORE = 0.30
 
 
 def distribution_contribution(result: dict) -> dict[str, float]:
-    """只有整评两类分数达标且片段有双向证据时，才均分该条评论。"""
-    positive_score = result["positive_probability"]
-    if DISTRIBUTION_MIN_SCORE <= positive_score <= 1 - DISTRIBUTION_MIN_SCORE:
-        evidence = {fragment["sentiment"] for fragment in result["fragments"]}
-        if {"正面", "负面"} <= evidence:
-            return {"positive": 0.5, "negative": 0.5}
+    """片段中各有一个正面和负面得分达标时，均分该条评论。"""
+    eligible_sentiments = {
+        fragment["sentiment"]
+        for fragment in result["fragments"]
+        if fragment.get("confidence") is not None
+        and fragment["confidence"] >= DISTRIBUTION_MIN_FRAGMENT_SCORE
+    }
+    if {"正面", "负面"} <= eligible_sentiments:
+        return {"positive": 0.5, "negative": 0.5}
     return {
         "positive": int(result["sentiment"] == "正面"),
         "negative": int(result["sentiment"] == "负面"),
